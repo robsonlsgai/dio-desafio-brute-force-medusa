@@ -1,13 +1,15 @@
-# 🔐 Ataques de Força Bruta com Medusa e Kali Linux
+# 🔐 Estudo Técnico: Ataques de Força Bruta com Medusa e Kali Linux
 
 > **Desafio DIO — Formação Cybersecurity**
-> Implementação, documentação e análise de ataques de força bruta em ambiente de laboratório **controlado, isolado e autorizado**, usando **Kali Linux** e a ferramenta **Medusa** contra alvos vulneráveis propositais (**Metasploitable 2** e **DVWA**).
+> **Material de estudo documentado** sobre ataques de força bruta em serviços de rede, usando **Kali Linux** e a ferramenta **Medusa** contra ambientes vulneráveis propositais (**Metasploitable 2** e **DVWA**).
+>
+> 📚 Este repositório é um **guia de aprendizado**: documenta *como* montar um laboratório isolado e *como* cada ataque seria reproduzido, com os comandos, a explicação de cada flag e as respectivas defesas. **Não é um relatório de ataques executados** — não há evidências capturadas aqui. Qualquer pessoa pode reproduzir o laboratório descrito a seguir para ver os resultados por conta própria.
 
 ---
 
 ## ⚠️ Aviso Legal e Ético
 
-Este projeto tem **finalidade exclusivamente educacional**. Todos os testes foram executados em um **laboratório isolado**, montado em máquinas virtuais numa **rede interna (host-only)**, sem qualquer conexão com a internet ou com sistemas de terceiros.
+Este projeto tem **finalidade exclusivamente educacional**. O conteúdo descreve técnicas a serem reproduzidas **somente** em um **laboratório isolado**, montado em máquinas virtuais numa **rede interna (host-only)**, sem qualquer conexão com a internet ou com sistemas de terceiros.
 
 - **Nunca** execute estas técnicas contra sistemas, redes ou contas que você não possua ou para os quais não tenha **autorização formal e por escrito**.
 - Ataques de força bruta contra sistemas de terceiros são **crime** (no Brasil, enquadrável na Lei nº 12.737/2012 — "Lei Carolina Dieckmann" — e no Marco Civil da Internet).
@@ -17,28 +19,28 @@ Este projeto tem **finalidade exclusivamente educacional**. Todos os testes fora
 
 ## 📑 Índice
 
-1. [Objetivo do Desafio](#-objetivo-do-desafio)
+1. [Objetivo do Estudo](#-objetivo-do-estudo)
 2. [O que é um Ataque de Força Bruta](#-o-que-é-um-ataque-de-força-bruta)
-3. [Ferramentas Utilizadas](#-ferramentas-utilizadas)
-4. [Preparação do Ambiente](#-preparação-do-ambiente)
+3. [Ferramentas Abordadas](#-ferramentas-abordadas)
+4. [Como Montar o Ambiente de Laboratório](#-como-montar-o-ambiente-de-laboratório)
 5. [Enumeração com Nmap](#-enumeração-com-nmap)
 6. [Cenário 1 — Força Bruta em FTP](#-cenário-1--força-bruta-em-ftp-metasploitable-2)
 7. [Cenário 2 — Força Bruta em Formulário Web (DVWA)](#-cenário-2--força-bruta-em-formulário-web-dvwa)
 8. [Cenário 3 — Password Spraying em SMB](#-cenário-3--password-spraying-em-smb)
-9. [Validação dos Acessos Obtidos](#-validação-dos-acessos-obtidos)
+9. [O que Esperar ao Validar os Acessos](#-o-que-esperar-ao-validar-os-acessos)
 10. [Recomendações de Mitigação](#-recomendações-de-mitigação)
 11. [Estrutura do Repositório](#-estrutura-do-repositório)
 12. [Referências](#-referências)
 
 ---
 
-## 🎯 Objetivo do Desafio
+## 🎯 Objetivo do Estudo
 
-- Compreender, na prática, como funcionam ataques de **força bruta** contra diferentes serviços (FTP, Web e SMB).
-- Utilizar o **Kali Linux** e o **Medusa** como ferramentas de auditoria de segurança em ambiente controlado.
-- Documentar o processo técnico de forma clara, reprodutível e estruturada.
+- Compreender, de forma documentada, como funcionam ataques de **força bruta** contra diferentes serviços (FTP, Web e SMB).
+- Estudar o uso do **Kali Linux** e do **Medusa** como ferramentas de auditoria de segurança em ambiente controlado.
+- Documentar o processo técnico de forma clara e **reprodutível**, para que o leitor possa montar o laboratório e praticar.
 - Reconhecer vulnerabilidades comuns e **propor medidas de mitigação** para cada serviço.
-- Usar o **GitHub** como portfólio técnico.
+- Usar o **GitHub** como portfólio técnico de estudo.
 
 ---
 
@@ -53,11 +55,11 @@ Um ataque de **força bruta** (*brute force*) consiste em tentar, de forma autom
 | **Password spraying** | Testa **poucas senhas comuns** contra **muitos usuários**, evitando o bloqueio por excesso de tentativas em uma única conta. |
 | **Credential stuffing** | Reutiliza credenciais vazadas de outros serviços. |
 
-Neste projeto trabalhamos com **ataque de dicionário** (cenários 1 e 2) e **password spraying** (cenário 3).
+Neste estudo abordamos o **ataque de dicionário** (cenários 1 e 2) e o **password spraying** (cenário 3).
 
 ---
 
-## 🧰 Ferramentas Utilizadas
+## 🧰 Ferramentas Abordadas
 
 | Ferramenta | Função |
 |---|---|
@@ -66,7 +68,7 @@ Neste projeto trabalhamos com **ataque de dicionário** (cenários 1 e 2) e **pa
 | **Metasploitable 2** | VM Linux intencionalmente vulnerável (alvo de FTP e SMB). |
 | **DVWA** | *Damn Vulnerable Web Application* — app web vulnerável (alvo do formulário web). |
 | **Nmap** | Scanner de portas e serviços, usado na fase de enumeração. |
-| **Medusa** | *Brute-forcer* paralelo e modular, protagonista do projeto. |
+| **Medusa** | *Brute-forcer* paralelo e modular, protagonista do estudo. |
 | **enum4linux / smbclient** | Enumeração de usuários e compartilhamentos SMB. |
 
 ### Por que Medusa?
@@ -77,7 +79,7 @@ O Medusa é um *brute-forcer* de login **paralelo, modular e rápido**. Suas pri
 - **Modular** — cada protocolo é um módulo independente (`ftp`, `http`, `smbnt`, `ssh`, etc.).
 - **Flexível** — aceita usuário/senha únicos, listas, ou combinações.
 
-Verifique os módulos disponíveis na sua instalação:
+Para listar os módulos disponíveis em uma instalação:
 
 ```bash
 medusa -d
@@ -85,9 +87,9 @@ medusa -d
 
 ---
 
-## 🖥️ Preparação do Ambiente
+## 🖥️ Como Montar o Ambiente de Laboratório
 
-O laboratório é composto por **duas máquinas virtuais** no VirtualBox, conectadas por uma **rede interna/host-only** (sem acesso à internet).
+O laboratório sugerido é composto por **duas máquinas virtuais** no VirtualBox, conectadas por uma **rede interna/host-only** (sem acesso à internet).
 
 ```
 ┌──────────────────────────────────────────────────────┐
@@ -101,9 +103,9 @@ O laboratório é composto por **duas máquinas virtuais** no VirtualBox, conect
 └──────────────────────────────────────────────────────┘
 ```
 
-> Os IPs acima são **exemplos**. Confirme os endereços reais das suas VMs com `ip a` (Kali) e `ifconfig` (Metasploitable).
+> Os IPs acima são **exemplos**. Ao reproduzir, confirme os endereços reais das suas VMs com `ip a` (Kali) e `ifconfig` (Metasploitable).
 
-### Passo a passo
+### Passo a passo (para reproduzir)
 
 **1. Instalar o VirtualBox**
 Baixe em [virtualbox.org](https://www.virtualbox.org/) e instale.
@@ -145,7 +147,7 @@ Se os pacotes retornarem (0% packet loss), o ambiente está pronto.
 
 ## 🔍 Enumeração com Nmap
 
-Antes de atacar, precisamos **descobrir quais serviços estão ativos** no alvo. É a fase de reconhecimento.
+Antes de qualquer ataque, a fase de reconhecimento serve para **descobrir quais serviços estão ativos** no alvo.
 
 **Varredura completa de portas e serviços:**
 
@@ -161,7 +163,7 @@ nmap -sV -sC -p- 192.168.56.102 -oN nmap_metasploitable.txt
 | `-oN arquivo.txt` | Salva a saída em **formato normal** (legível) no arquivo. |
 | `192.168.56.102` | IP do alvo. |
 
-**Saída resumida esperada no Metasploitable 2:**
+**Saída típica esperada no Metasploitable 2:**
 
 ```
 PORT     STATE SERVICE     VERSION
@@ -175,13 +177,13 @@ PORT     STATE SERVICE     VERSION
 ...
 ```
 
-As portas que nos interessam: **21 (FTP)**, **80 (HTTP/DVWA)** e **139/445 (SMB)**.
+As portas de interesse para este estudo: **21 (FTP)**, **80 (HTTP/DVWA)** e **139/445 (SMB)**.
 
 ---
 
 ## 🎯 Cenário 1 — Força Bruta em FTP (Metasploitable 2)
 
-O serviço **FTP** (porta 21) transmite credenciais em **texto puro** e, no Metasploitable, aceita múltiplas tentativas sem bloqueio — alvo ideal para demonstração.
+O serviço **FTP** (porta 21) transmite credenciais em **texto puro** e, no Metasploitable, aceita múltiplas tentativas sem bloqueio — por isso é um alvo didático ideal.
 
 ### Comando
 
@@ -201,19 +203,19 @@ medusa -h 192.168.56.102 -U wordlists/usuarios.txt -P wordlists/senhas.txt -M ft
 | `-f` | **Para** assim que encontrar a primeira credencial válida **por host**. (`-F` para para todo o scan.) |
 | `-v 4` | Nível de **verbosidade** (0 a 6); 4 mostra cada tentativa. |
 
-### Resultado esperado
+### Saída esperada
+
+Ao reproduzir contra o Metasploitable (que usa a credencial padrão `msfadmin`/`msfadmin`), a saída esperada é semelhante a:
 
 ```
 ACCOUNT FOUND: [ftp] Host: 192.168.56.102 User: msfadmin Password: msfadmin [SUCCESS]
 ```
 
-📷 *Insira aqui o print da credencial encontrada → `images/01-ftp-medusa.png`*
-
 ---
 
 ## 🎯 Cenário 2 — Força Bruta em Formulário Web (DVWA)
 
-Atacar um **formulário web** é mais complexo que FTP: o login é um `POST` HTTP, a aplicação usa **cookies de sessão**, e o DVWA ainda exige um **token anti-CSRF** (`user_token`) em níveis de segurança mais altos. Usaremos o módulo **`web-form`** do Medusa.
+Atacar um **formulário web** é mais complexo que FTP: o login é um `POST` HTTP, a aplicação usa **cookies de sessão**, e o DVWA ainda exige um **token anti-CSRF** (`user_token`) em níveis de segurança mais altos. O módulo usado é o **`web-form`** do Medusa.
 
 ### Passo 1 — Preparar o DVWA
 
@@ -223,24 +225,24 @@ Atacar um **formulário web** é mais complexo que FTP: o login é um `POST` HTT
 
 ### Passo 2 — Capturar os cookies de sessão
 
-Precisamos do cookie `PHPSESSID` e do `security=low`. Obtenha-os com o DevTools do navegador (F12 → Application → Cookies) ou via `curl`:
+É necessário o cookie `PHPSESSID` e o `security=low`. Eles podem ser obtidos com o DevTools do navegador (F12 → Application → Cookies) ou via `curl`:
 
 ```bash
 curl -s -c - "http://192.168.56.102/dvwa/login.php" | grep PHPSESSID
 ```
 
-Você obterá algo como: `PHPSESSID=abcd1234ef567890; security=low`
+A saída traz algo como: `PHPSESSID=abcd1234ef567890; security=low`
 
-> 💡 Em níveis **Medium/High**, o formulário inclui um campo oculto `user_token` (CSRF) que muda a cada carregamento. O módulo `web-form` puro do Medusa **não** renova esse token automaticamente — por isso a demonstração com Medusa usa o nível **Low**. Para níveis com CSRF, a ferramenta recomendada é o **Hydra** com o módulo `http-post-form` combinado a scripts, ou o **Burp Suite Intruder**. Documentamos isso aqui como aprendizado.
+> 💡 Em níveis **Medium/High**, o formulário inclui um campo oculto `user_token` (CSRF) que muda a cada carregamento. O módulo `web-form` puro do Medusa **não** renova esse token automaticamente — por isso a demonstração com Medusa usa o nível **Low**. Para níveis com CSRF, as abordagens recomendadas são o **Hydra** com `http-post-form` combinado a scripts, ou o **Burp Suite Intruder**. Vale registrar isso como aprendizado.
 
 ### Passo 3 — Analisar o formulário de login
 
-O formulário do DVWA (nível Low) envia via `GET`/`POST` os campos:
+O formulário do DVWA (nível Low) envia os campos:
 - `username`
 - `password`
 - `Login=Login`
 
-E retorna a mensagem **"Username and/or password incorrect."** em caso de falha. Essa string é nossa **condição de falha**.
+E retorna a mensagem **"Username and/or password incorrect."** em caso de falha. Essa string é a **condição de falha** usada pelo Medusa.
 
 ### Comando (módulo web-form)
 
@@ -259,19 +261,19 @@ medusa -h 192.168.56.102 -U wordlists/usuarios.txt -P wordlists/senhas.txt -M we
 | `-m HEADER:"Cookie: ..."` | Injeta o **cookie de sessão** capturado no passo 2. |
 | `-t 2` | Threads (menor em web para não sobrecarregar o servidor). |
 
-### Resultado esperado
+### Saída esperada
+
+Com a credencial padrão do DVWA (`admin`/`password`), a saída esperada é semelhante a:
 
 ```
 ACCOUNT FOUND: [web-form] Host: 192.168.56.102 User: admin Password: password [SUCCESS]
 ```
 
-📷 *Insira aqui o print do ataque ao DVWA → `images/02-dvwa-webform.png`*
-
 ---
 
 ## 🎯 Cenário 3 — Password Spraying em SMB
 
-Em vez de bombardear **uma** conta com muitas senhas (o que dispara bloqueios), o **password spraying** testa **poucas senhas comuns** contra **muitos usuários**. Primeiro precisamos **enumerar os usuários** do SMB.
+Em vez de bombardear **uma** conta com muitas senhas (o que dispara bloqueios), o **password spraying** testa **poucas senhas comuns** contra **muitos usuários**. Primeiro é preciso **enumerar os usuários** do SMB.
 
 ### Passo 1 — Enumerar usuários SMB
 
@@ -283,7 +285,7 @@ enum4linux -U 192.168.56.102
 |---|---|
 | `-U` | Lista os **usuários** (via RID cycling / RPC). |
 
-Alternativamente, com `smbclient`, liste os compartilhamentos:
+Alternativamente, com `smbclient`, listar os compartilhamentos:
 
 ```bash
 smbclient -L //192.168.56.102 -N
@@ -294,7 +296,7 @@ smbclient -L //192.168.56.102 -N
 | `-L` | Lista os **shares** (compartilhamentos) disponíveis. |
 | `-N` | Não solicita senha (sessão **nula/anônima**). |
 
-Dos resultados, montamos `wordlists/usuarios.txt` com nomes reais encontrados (ex.: `msfadmin`, `user`, `service`, `postgres`).
+A partir dos resultados, monta-se `wordlists/usuarios.txt` com nomes reais encontrados (ex.: `msfadmin`, `user`, `service`, `postgres`).
 
 ### Passo 2 — Password spraying com Medusa
 
@@ -310,19 +312,17 @@ medusa -h 192.168.56.102 -U wordlists/usuarios.txt -p "password" -M smbnt -t 1 -
 | `-M smbnt` | Módulo **SMB** (compatível com Samba/Windows). |
 | `-t 1` | **1 thread** — tentativas lentas e espaçadas para imitar o spraying e evitar bloqueios. |
 
-### Resultado esperado
+### Saída esperada
 
 ```
 ACCOUNT FOUND: [smbnt] Host: 192.168.56.102 User: msfadmin Password: password [SUCCESS]
 ```
 
-📷 *Insira aqui o print da enumeração + spraying → `images/03-smb-spraying.png`*
-
 ---
 
-## ✅ Validação dos Acessos Obtidos
+## ✅ O que Esperar ao Validar os Acessos
 
-Encontrar a credencial não basta — é preciso **comprovar o acesso**.
+Encontrar a credencial não basta — num teste real, o passo seguinte é **comprovar o acesso**. Abaixo, como essa validação seria feita e o que se espera observar ao reproduzir o laboratório.
 
 **FTP:**
 ```bash
@@ -331,23 +331,24 @@ ftp 192.168.56.102
 ftp> ls
 ftp> pwd
 ```
+*Esperado:* login aceito e listagem do diretório remoto.
 
-**DVWA (web):** faça login no navegador com a credencial encontrada e capture a tela autenticada.
+**DVWA (web):** autenticar no navegador com a credencial encontrada.
+*Esperado:* a área autenticada da aplicação é exibida em vez da mensagem de erro.
 
 **SMB:**
 ```bash
 smbclient //192.168.56.102/tmp -U msfadmin
-# digite a senha encontrada e liste o conteúdo
+# informe a senha encontrada e liste o conteúdo
 smb: \> ls
 ```
-
-📷 *Insira os prints de validação → `images/04-validacao-acessos.png`*
+*Esperado:* conexão autenticada ao compartilhamento e listagem de arquivos.
 
 ---
 
 ## 🛡️ Recomendações de Mitigação
 
-O verdadeiro valor de um teste de força bruta é **aprender a bloqueá-lo**. Abaixo, defesas por serviço e gerais.
+O verdadeiro valor de estudar força bruta é **aprender a bloqueá-la**. Abaixo, defesas por serviço e gerais.
 
 ### 🔑 Política de senhas (geral)
 - Exigir senhas **longas** (mín. 12–14 caracteres), com complexidade.
@@ -386,17 +387,17 @@ O verdadeiro valor de um teste de força bruta é **aprender a bloqueá-lo**. Ab
 
 ```
 .
-├── README.md                  # Esta documentação
-├── wordlists/
+├── README.md                  # Este estudo documentado
+├── wordlists/                 # Material didático de apoio
 │   ├── usuarios.txt           # Lista de usuários de exemplo
 │   ├── senhas.txt             # Lista de senhas de exemplo (dicionário)
 │   └── senhas-comuns.txt      # Senhas comuns para password spraying
-├── scripts/
-│   ├── enumeracao.sh          # Enumeração com Nmap + descoberta de serviços
-│   └── ataque-medusa.sh       # Execução dos 3 cenários com Medusa
-└── images/
-    └── README.md              # Guia de onde inserir as capturas de tela
+└── scripts/                   # Scripts de referência, comentados
+    ├── enumeracao.sh          # Enumeração com Nmap + descoberta de serviços
+    └── ataque-medusa.sh       # Execução dos 3 cenários com Medusa
 ```
+
+> 📷 **Screenshots (opcional):** por ser um material de estudo, este repositório **não** inclui capturas de tela. Caso você reproduza o laboratório, pode criar uma pasta `images/` e adicionar os próprios prints como evidência do seu teste.
 
 ---
 
@@ -414,5 +415,5 @@ O verdadeiro valor de um teste de força bruta é **aprender a bloqueá-lo**. Ab
 
 ---
 
-> 📝 Projeto desenvolvido como parte da **Formação em Cybersecurity da [DIO](https://www.dio.me/)**.
-> Ambiente 100% isolado e autorizado. Uso exclusivamente educacional.
+> 📝 Estudo desenvolvido como parte da **Formação em Cybersecurity da [DIO](https://www.dio.me/)**.
+> Material **exclusivamente educacional**, pensado para reprodução em laboratório isolado e autorizado.
